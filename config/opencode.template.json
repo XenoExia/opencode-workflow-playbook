@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "<your-primary-model>",
+  "small_model": "<your-small-model>",
+  "plugin": [
+    "oh-my-opencode@latest",
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ],
+  "mcp": {
+    "sentry": {
+      "type": "remote",
+      "url": "https://mcp.sentry.dev/mcp",
+      "oauth": {}
+    }
+  },
+  "instructions": [
+    "/absolute/path/to/ROUTING_POLICY.md",
+    "/absolute/path/to/ENV_SELF_CHECK_POLICY.md"
+  ]
+}
