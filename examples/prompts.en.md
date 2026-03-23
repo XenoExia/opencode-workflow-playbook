@@ -1,5 +1,7 @@
 # Example Prompts
 
+These prompts are not meant to be copied blindly. Adapt them to your repository structure, naming, and routing conventions.
+
 ## Lifecycle exploration
 
 - “I’m thinking about adding a long-running task loop. Explore the trade-offs before implementing.”
