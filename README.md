@@ -2,7 +2,7 @@
 
 # opencode-workflow-playbook
 
-**An opinionated OpenCode workflow stack for spec-driven delivery, disciplined execution, specialist augmentation, and runtime validation.**
+**A structured OpenCode workflow for turning ideas into tracked execution without losing routing clarity.**
 
 [简体中文](./README.zh-CN.md) · [Architecture](./docs/en/architecture.md) · [Setup](./docs/en/setup.md) · [Example Prompts](./examples/prompts.en.md)
 
@@ -18,16 +18,19 @@
 
 > **Status:** private-first working draft. The structure is stable enough to share internally now and is being shaped for a later public open-source release.
 
+> [!IMPORTANT]
+> One primary owner per task. Other layers may assist, but they do not compete for ownership.
+
 ---
 
 ## Start here
 
-If you are reading this repo for the first time, use this order:
+Choose the path that matches what you need:
 
-1. Read [Workflow stack](#workflow-stack) for the mental model
-2. Read [Operating model](#operating-model) to understand ownership and overlays
-3. Read [`docs/en/setup.md`](./docs/en/setup.md) if you want to reproduce the setup
-4. Read [`examples/prompts.en.md`](./examples/prompts.en.md) for practical usage patterns
+- **Understand the model** → [Workflow stack](#workflow-stack) and [Operating model](#operating-model)
+- **Reproduce the setup** → [`docs/en/setup.md`](./docs/en/setup.md)
+- **Learn the terminology** → [`docs/en/glossary.md`](./docs/en/glossary.md)
+- **Adapt the prompts** → [`examples/prompts.en.md`](./examples/prompts.en.md)
 
 ## Why this repo
 
@@ -37,6 +40,12 @@ Most AI coding setups fail in one of two ways:
 - or they become **structured but rigid**, with process duplicated across multiple tools
 
 This repository documents a workflow stack designed to avoid both failure modes.
+
+It is for people who already use AI coding tools and want:
+
+- a clear lifecycle owner for tracked work
+- stronger execution discipline without duplicate process
+- runtime validation when local confidence is not enough
 
 It captures a converged OpenCode setup where:
 
@@ -68,6 +77,9 @@ It captures a converged OpenCode setup where:
 
 ## Quick start
 
+> [!TIP]
+> Most teams should start with two layers, not five: OmO for orchestration, plus OpenSpec for tracked lifecycle work.
+
 ### 1. Understand the model
 
 Read these first:
@@ -91,6 +103,8 @@ The core rule of this stack is simple:
 > one primary owner per task, optional overlays only when they add a different kind of value.
 
 ## Operating model
+
+At runtime, the workflow stays simple: pick one owner first, then add overlays only when they contribute a different kind of value.
 
 ```text
                user request
@@ -145,47 +159,31 @@ The core rule of this stack is simple:
 3. Pull in the relevant Gentleman skill for framework-specific quality
 4. Use Sentry MCP when runtime evidence matters
 
-## Repository map
-
-```text
-.
-├── README.md
-├── README.zh-CN.md
-├── config/
-│   ├── opencode.template.json
-│   ├── ROUTING_POLICY.template.md
-│   └── ENV_SELF_CHECK_POLICY.template.md
-├── docs/
-│   ├── en/
-│   └── zh-CN/
-└── examples/
-    ├── prompts.en.md
-    └── prompts.zh-CN.md
-```
-
 ## Adoption paths
 
 You do not need to adopt everything at once.
 
+Most teams should begin with a small, legible stack and only add layers when the pain is real.
+
 ### Minimal
 
-- OmO baseline only
+- OmO baseline only — good for solo experimentation and lightweight local work
 
 ### Structured
 
-- OmO + OpenSpec lifecycle via `opsx-*`
+- OmO + OpenSpec lifecycle via `opsx-*` — good for repeatable, tracked execution
 
 ### Disciplined
 
-- OmO + OpenSpec + Superpowers
+- OmO + OpenSpec + Superpowers — good when quality drift starts becoming expensive
 
 ### Specialist-ready
 
-- OmO + OpenSpec + Superpowers + selected Gentleman skills
+- OmO + OpenSpec + Superpowers + selected Gentleman skills — good for framework-heavy repositories
 
 ### Runtime-aware
 
-- add Sentry MCP when local confidence is not enough
+- add Sentry MCP when local confidence is not enough and production evidence should shape decisions
 
 ## FAQ
 
@@ -210,15 +208,56 @@ It detects drift in commands, skills, disabled assets, MCP auth, and duplicate l
 
 </details>
 
+<details>
+<summary><strong>Who is this repo for?</strong></summary>
+
+It is for people who already use AI coding tools and want a cleaner ownership model, better execution discipline, and a workflow stack that stays composable instead of collapsing into duplicate process.
+
+</details>
+
 ## Documentation
 
-- English architecture: [`docs/en/architecture.md`](./docs/en/architecture.md)
-- English setup: [`docs/en/setup.md`](./docs/en/setup.md)
-- English context log: [`docs/en/context-2026-03-22.md`](./docs/en/context-2026-03-22.md)
-- Chinese architecture: [`docs/zh-CN/architecture.md`](./docs/zh-CN/architecture.md)
-- Chinese setup: [`docs/zh-CN/setup.md`](./docs/zh-CN/setup.md)
-- Chinese context log: [`docs/zh-CN/context-2026-03-22.md`](./docs/zh-CN/context-2026-03-22.md)
+- **Read in English**
+  - [Architecture](./docs/en/architecture.md)
+  - [Setup](./docs/en/setup.md)
+  - [Glossary](./docs/en/glossary.md)
+  - [Config overview](./docs/en/config-overview.md)
+  - [Context log](./docs/en/context-2026-03-22.md)
+- **Read in Chinese**
+  - [架构说明](./docs/zh-CN/architecture.md)
+  - [安装说明](./docs/zh-CN/setup.md)
+  - [术语表](./docs/zh-CN/glossary.md)
+  - [配置总览](./docs/zh-CN/config-overview.md)
+  - [上下文记录](./docs/zh-CN/context-2026-03-22.md)
+
+<details>
+<summary><strong>Repository map</strong></summary>
+
+```text
+.
+├── README.md
+├── README.zh-CN.md
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── config/
+│   ├── opencode.template.json
+│   ├── ROUTING_POLICY.template.md
+│   └── ENV_SELF_CHECK_POLICY.template.md
+├── docs/
+│   ├── en/
+│   └── zh-CN/
+└── examples/
+    ├── prompts.en.md
+    └── prompts.zh-CN.md
+```
+
+</details>
+
+## Contributing
+
+Private-first today, public-friendly by design. See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution expectations and [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) for collaboration norms.
 
 ## License
 
-License selection is intentionally left open until the repository is ready to be published publicly.
+License is intentionally undecided while the repository remains in private-first draft mode.
