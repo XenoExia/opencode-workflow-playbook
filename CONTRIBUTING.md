@@ -2,7 +2,7 @@
 
 Thanks for your interest in improving this repository.
 
-This project is currently **private-first** but intentionally structured for a future public open-source release. Contributions should preserve that direction: clarity first, composability second, novelty last.
+This project is a public playbook for AI-assisted development workflows. Contributions should preserve that direction: clarity first, composability second, novelty last.
 
 ## What this repository values
 
@@ -10,6 +10,7 @@ This project is currently **private-first** but intentionally structured for a f
 - durable documentation over prompt clutter
 - reusable templates over private environment assumptions
 - bilingual parity where practical
+- evidence-backed guidance over workflow hype
 
 ## Contribution principles
 
@@ -39,7 +40,6 @@ When contributing to this repo, prefer changes that make the workflow:
 ## What is not in scope yet
 
 - screenshots or heavy visual assets without a stable story
-- public governance decisions that depend on future open-sourcing timing
 - speculative integrations that are not used in the documented stack
 
 ## Pull request expectations
@@ -50,6 +50,7 @@ Good pull requests for this repo usually:
 - keep documentation structure clean
 - avoid introducing duplicate workflow authority
 - preserve or improve bilingual parity
+- distinguish clearly between transferable methodology and OpenCode-specific implementation
 
 ## Questions to ask before opening a PR
 
