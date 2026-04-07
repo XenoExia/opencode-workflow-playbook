@@ -2,7 +2,7 @@
 
 All notable workflow and documentation changes for this repository should be recorded here.
 
-## 2026-04-06
+## v0.2.0 - 2026-04-06
 
 ### Added
 
