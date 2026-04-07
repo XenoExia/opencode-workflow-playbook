@@ -1,51 +1,53 @@
 # 示例工作流与提示词
 
-这些内容更适合被当成路由示例，而不是原样硬拷贝的脚本。请根据自己的仓库、命名方式和工具链做调整。
+这些内容更适合作为路由示例，而不是原样硬拷贝的脚本。请根据自己的仓库、命名方式和工具链做调整。
 
-## 先探索，再决定方向
+## 需求还模糊时，先澄清再写代码
 
-- “我在考虑要不要加一个长任务 loop，先分析取舍，不要实现。”
-- “比较这个仓库里 agent ownership 的两种组织方式，并给出推荐。”
+- “`/plan` 为这个仓库设计一份公开 setup guide。先追问，再写 `PLAN.md`。”
+- “`/plan` 比较这个仓库里验证流程的两种组织方式，然后产出 acceptance criteria 和 implementation steps。”
 
-预期 owner：`opsx-explore`
+预期 owner：`plan-deep` 上的 `/plan`
 
-## 把模糊想法转成 tracked work
+## 先把计划变成测试锚点
 
-- “为我们的 AI 协作交付流程创建一个 tracked change。”
-- “把这个仓库搭建思路整理成 proposal、design 和 task list。”
+- “`/spec` 根据 `PLAN.md` 里的 acceptance criteria 生成 Vitest skeleton。”
+- “`/spec` 为 `PLAN.md` 里下一个未完成步骤生成测试用例骨架。”
 
-预期 owner：`opsx-propose`
+预期 owner：`/spec`
 
-## 继续一个已经批准的 change
+## 围绕计划执行
 
-- “继续实现这个文档 change 的剩余任务。”
-- “把 workflow playbook 这条 change 继续做下去。”
+- “`/implement` 继续完成 `PLAN.md` 里下一个未完成的步骤。”
+- “`/implement` 继续做 workflow docs 迁移，但不要偏离 acceptance criteria。”
 
-预期 owner：`opsx-apply`
+预期 owner：`build` 或 `build-deep`
 
-## 把小事留在局部执行
+## 只有在确实值得时才切到 deep implementation
 
-- “修一下 setup guide 里的 typo。”
-- “把一个文件里的示例路径更新掉。”
+- “切到 `build-deep`，实现风险最高的迁移步骤。”
+- “这个重构用 `build-deep` 做，但 scope 仍然只围绕当前 acceptance criteria。”
 
-预期 owner：OmO baseline execution
+## 明确地做 review 和 verify
 
-## 只在有明确收益时加载专家 overlay
-
-- “把 Next.js 那一节写得更准确。” → `nextjs-15`
-- “把 TypeScript 示例收紧一点。” → `typescript`
-- “优化 Tailwind 指南。” → `tailwind-4`
+- “`/review` 审查这批 workflow 文档改动，看有没有误导性说明或回归。”
+- “`/verify` 跑仓库检查，并解释失败原因。”
 
 ## 把运行时证据接进流程
 
-- “看一下这个工作流改动是不是和最近的 Sentry issue 有关系。”
+- “看一下这个工作流结论有没有被最近的 Sentry issue 反驳。”
 - “在最终定稿前，先检查 unresolved production errors。”
 
 预期 overlay：Sentry MCP
 
+## 只在明确有收益时才接入扩展
+
+- “只有当 `PLAN.md` 不够承载长期变更工件时，才考虑接入 OpenSpec。”
+- “只有当任务明确命中某个框架时，才加载对应 skill。”
+
 ## 提示词习惯
 
-- 说明你现在需要的是探索、设计、实现还是 review
+- 先说明你现在需要的是规划、测试设计、实现、review 还是 verify
 - 如果知道相关文件或模块，尽量点明
 - 明确约束和成功标准
 - 当决策还没定时，主动要求比较 trade-off

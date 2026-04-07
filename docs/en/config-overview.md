@@ -1,5 +1,7 @@
 # Config Overview
 
+> **Deprecated (2026-04):** This file describes the earlier five-tool stack. See the [current config overview](../opencode/config-overview.md) for the native-first baseline.
+
 This repository includes templates that make the documented workflow easier to reproduce.
 
 ## Files

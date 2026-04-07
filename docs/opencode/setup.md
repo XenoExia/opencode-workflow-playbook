@@ -1,65 +1,95 @@
 # OpenCode-First Setup
 
-## Two adoption paths
+## What this repository captures now
 
-Most readers should choose one of these paths instead of installing everything immediately.
+This playbook now captures a converged OpenCode setup with:
+
+- native primary agents for low-cost and deep work
+- command-driven planning, TDD anchoring, implementation, review, and verification
+- a persisted `PLAN.md` contract for non-trivial work
+- lightweight local plugins for compaction and verification discipline
+- `opencode-snip` for output hygiene
+- Sentry MCP for runtime evidence
+- optional skills and optional OpenSpec, not mandatory baseline dependencies
+
+## Two adoption paths
 
 ### Minimal path
 
-Use this if you mainly want a clean OpenCode workflow with explicit ownership:
+Use this if you mainly want the planning and execution model without copying every detail:
 
-1. Install OpenCode.
-2. Add Oh My OpenCode.
-3. Add the routing policy.
-4. Add OpenSpec `opsx-*` commands if you want tracked lifecycle work.
+1. Install and configure OpenCode.
+2. Copy `config/opencode.template.json`, `config/AGENTS.template.md`, and `config/agents/reviewer.template.md` into your environment.
+3. Add the command templates for `/plan`, `/spec`, `/implement`, `/review`, and `/verify`.
+4. Add Sentry MCP later if you actually need runtime evidence.
 
 ### Full path
 
 Use this if you want the full implementation documented by this repo:
 
 1. Install and configure OpenCode.
-2. Add Oh My OpenCode.
-3. Add Superpowers.
-4. Install OpenSpec and expose the `opsx-*` lifecycle commands.
-5. Install only the Gentleman skills you actually use.
-6. Configure and authenticate Sentry MCP.
-7. Add the routing and environment self-check instructions.
+2. Configure both `openai` and `github-copilot` providers.
+3. Copy the full template set from `config/`.
+4. Install `opencode-snip` and the `snip` CLI.
+5. Configure and authenticate Sentry MCP.
+6. Add optional skills only when a framework-specific domain clearly justifies them.
+7. Add OpenSpec only if you want a larger change lifecycle than `PLAN.md` provides.
+
+Before finalizing the setup, verify that the model IDs in your config actually exist for your providers. This repository documents one working April 2026 baseline, not a universal set of provider slugs.
 
 ## Suggested directory layout
 
 ```text
 ~/.config/opencode/
 ├── opencode.json
-├── ROUTING_POLICY.md
-├── ENV_SELF_CHECK_POLICY.md
-├── commands/
-│   ├── opsx-apply.md
-│   ├── opsx-archive.md
-│   ├── opsx-explore.md
-│   └── opsx-propose.md
-└── disabled-assets/
+├── package.json
+└── node_modules/
 
-~/.claude/skills/
-├── github-pr/
-├── nextjs-15/
-├── react-19/
-├── tailwind-4/
-├── typescript/
-└── zod-4/
+~/.opencode/
+├── agents/
+│   └── reviewer.md
+├── commands/
+│   ├── plan.md
+│   ├── spec.md
+│   ├── implement.md
+│   ├── review.md
+│   ├── verify.md
+│   └── release.md
+└── plugins/
+    ├── smart-compaction.ts
+    └── verify-gate.ts
+
+~/projects/my-repo/
+├── AGENTS.md
+└── PLAN.md
 ```
 
-## Important convergence rule
+`PLAN.md` is task-local and repo-local. It should be created during planning, not stored as a global default file.
 
-Do not keep command-based and skill-based OpenSpec lifecycle entry points active at the same time.
+## Recommended installation order
 
-In this implementation, the command path is the authority and duplicate skill paths stay disabled.
+1. Install OpenCode and authenticate your providers.
+2. Copy `opencode.template.json` and the agent/command/plugin templates.
+3. Install `snip` and add `opencode-snip` to `plugin`.
+4. Authenticate Sentry MCP.
+5. Run a small smoke test: switch agents, use `/plan`, and verify that `PLAN.md` can be created.
+6. Add optional skills later, after you see repeated domain-specific needs.
+
+## Convergence rules
+
+- Keep one active planning-and-execution baseline.
+- Do not let optional skills silently redefine your routing rules.
+- Do not prefix bash commands with `snip`; `opencode-snip` works through plugin hooks and should filter output automatically.
+- If you add OpenSpec, treat it as an explicit extension for persistent artifacts, not as a hidden duplicate of `/plan` and `/spec`.
 
 ## Template files in this repository
 
-Use the `config/` directory as the sharable baseline:
+Use the `config/` directory as the shareable baseline:
 
 - `opencode.template.json`
-- `ROUTING_POLICY.template.md`
-- `ENV_SELF_CHECK_POLICY.template.md`
+- `AGENTS.template.md`
+- `agents/reviewer.template.md`
+- `commands/*.template.md`
+- `plugins/*.template.ts`
 
-Adapt absolute paths, providers, models, plugins, and MCP choices to your own environment.
+The legacy routing and environment-check templates are still included as historical references in `config/ROUTING_POLICY.template.md` and `config/ENV_SELF_CHECK_POLICY.template.md`, but they are no longer required for the baseline stack.

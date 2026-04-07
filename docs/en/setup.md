@@ -1,5 +1,7 @@
 # Setup Guide
 
+> **Deprecated (2026-04):** This file describes the earlier five-tool stack. Do not use it for a fresh setup. See the [current setup guide](../opencode/setup.md) for the native-first baseline.
+
 ## What this repository captures
 
 This playbook captures a converged OpenCode setup with:

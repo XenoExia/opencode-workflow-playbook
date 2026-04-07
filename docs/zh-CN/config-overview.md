@@ -1,5 +1,7 @@
 # 配置总览
 
+> **已废弃（2026-04）：** 这个文件描述的是更早阶段的五工具方案。当前推荐的 native-first 配置说明请看 [`docs/zh-CN/opencode/config-overview.md`](./opencode/config-overview.md)。
+
 这个仓库提供了一组模板文件，方便你复现这里记录的工作流。
 
 ## 文件说明

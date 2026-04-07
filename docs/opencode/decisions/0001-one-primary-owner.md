@@ -16,9 +16,11 @@ Other systems may assist as overlays, but they do not compete for ownership.
 
 In the OpenCode-first implementation documented here:
 
-- `opsx-*` owns tracked lifecycle work
-- OmO owns orchestration and small local execution
-- Superpowers, Gentleman skills, and Sentry MCP act as overlays
+- the active primary agent owns the current phase by default
+- explicit commands such as `/plan`, `/spec`, `/implement`, `/review`, and `/verify` may intentionally bind a phase to a stronger or narrower owner
+- subagents assist with narrow responsibilities, but they do not co-own the task
+- Sentry MCP and optional skills act as overlays
+- optional external lifecycle systems such as OpenSpec may exist, but only when their role is explicit and non-duplicative
 
 ## Consequences
 
@@ -28,6 +30,7 @@ In the OpenCode-first implementation documented here:
 - less duplicated process
 - better explainability for new contributors
 - more stable public documentation
+- clearer handoff between planning, testing, implementation, and verification
 
 ### Trade-off
 

@@ -1,5 +1,7 @@
 # 架构说明
 
+> **已废弃（2026-04）：** 这个文件描述的是更早阶段的五工具方案。当前推荐的 native-first 架构请看 [`docs/zh-CN/opencode/architecture.md`](./opencode/architecture.md)。
+
 ## 总览
 
 这个仓库记录的是一套偏工程化的 OpenCode 工作流栈，核心原则只有一句：

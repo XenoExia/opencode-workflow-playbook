@@ -1,4 +1,8 @@
-# Environment Self-Check Policy Template
+# Environment Self-Check Policy Template (Legacy / Optional)
+
+This template belongs to the earlier five-tool convergence. The current native-first baseline in this repository does not require it.
+
+Keep it only if you want a dedicated drift-audit artifact outside plugins and repo-local instructions.
 
 Run a lightweight audit only when it matters.
 

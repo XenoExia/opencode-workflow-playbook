@@ -1,5 +1,7 @@
 # Architecture
 
+> **Deprecated (2026-04):** This file describes the earlier five-tool stack. See the [current architecture](../opencode/architecture.md) for the native-first baseline.
+
 ## Overview
 
 This repository documents an opinionated OpenCode workflow stack built around a single principle:

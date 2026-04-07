@@ -1,5 +1,7 @@
 # 安装说明
 
+> **已废弃（2026-04）：** 这个文件描述的是更早阶段的五工具方案，请不要把它当成新的安装入口。当前推荐的 native-first 安装方式请看 [`docs/zh-CN/opencode/setup.md`](./opencode/setup.md)。
+
 ## 这个仓库记录了什么
 
 这个 playbook 记录的是一套已经收敛好的 OpenCode 环境，包括：

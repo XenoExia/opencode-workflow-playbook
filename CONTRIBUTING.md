@@ -25,7 +25,7 @@ When contributing to this repo, prefer changes that make the workflow:
 
 1. Start from the README and relevant docs before changing structure.
 2. Keep English and Simplified Chinese docs reasonably aligned.
-3. If you change lifecycle semantics, update both routing and self-check materials.
+3. If you change lifecycle semantics, update the relevant command templates and `AGENTS.template.md`. The legacy routing and self-check templates are historical references, not required sync targets.
 4. If you change templates, explain what the consumer is expected to customize.
 5. Prefer small, focused pull requests.
 

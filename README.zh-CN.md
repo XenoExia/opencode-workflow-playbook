@@ -2,9 +2,9 @@
 
 # opencode-workflow-playbook
 
-**一份 OpenCode-first 的 vibecoding playbook，用来把 AI 辅助开发整理成可复用、可验证、可解释的工作流。**
+**一份 OpenCode-first、native-first 的 vibecoding playbook，用来把 AI 辅助开发整理成可复用、可验证、可解释的工作流。**
 
-[English](./README.md) · [方法层](./docs/zh-CN/foundations/what-is-vibecoding.md) · [OpenCode 实现层](./docs/zh-CN/opencode/architecture.md) · [示例工作流](./examples/prompts.zh-CN.md)
+[English](./README.md) · [方法层](./docs/zh-CN/foundations/what-is-vibecoding.md) · [OpenCode 实现层](./docs/zh-CN/opencode/architecture.md) · [工作流主链](./docs/zh-CN/opencode/workflows/plan-spec-implement.md) · [演进记录](./docs/zh-CN/evolution/timeline.md)
 
 ![文档](https://img.shields.io/badge/docs-bilingual-2563eb?style=flat-square)
 ![工作流](https://img.shields.io/badge/workflow-opencode--first-0f766e?style=flat-square)
@@ -13,7 +13,7 @@
 
 </div>
 
-> 这份仓库建立在一个很简单的想法上：AI 编码真正好用，不是因为工具堆得多，而是因为 ownership 清晰、overlay 只做增量、验证依赖证据而不是信心。
+> 这份仓库建立在一个很简单的想法上：AI 编码真正好用，不是因为工具堆得多，而是因为 ownership 清晰、规划被显式写出来、测试能锚定执行、验证依赖证据而不是信心。
 
 ---
 
@@ -26,6 +26,8 @@
 
 这个仓库想记录的是一条更实用的中间路线。
 
+当前公开推荐的 baseline，是 **2026 年 4 月收敛后的 native-first 栈**：OpenCode agents、commands、plugins、可选 skills 和 Sentry MCP，规划和 TDD 则通过 `PLAN.md` 与命令流来承载，而不是长期叠着一个五工具方案。
+
 ## 适合谁看
 
 - 日常大量使用 AI 的个人开发者
@@ -37,9 +39,11 @@
 - 可迁移的 vibecoding 方法论
 - 常见反模式与踩坑点
 - 面向文档、代码和运行时问题的验证思路
-- 一套 OpenCode-first 的具体实现
-- 可复用的路由与环境自检模板
-- 真实工作流案例和提示词示例
+- 一套 native-first 的 OpenCode 落地实现
+- 可分享的 agents / commands / plugins / instructions 模板
+- 一条带 acceptance criteria 和测试锚点的 `/plan` -> `/spec` -> `/implement` 工作流
+- 关于 fast / deep 模型切换的路由指南
+- 解释这套栈如何演进到当前状态的时间线与研究记录
 
 ## 两条阅读路径
 
@@ -60,15 +64,19 @@
 - [架构说明](./docs/zh-CN/opencode/architecture.md)
 - [安装方式](./docs/zh-CN/opencode/setup.md)
 - [配置总览](./docs/zh-CN/opencode/config-overview.md)
+- [工作流：`/plan` -> `/spec` -> `/implement`](./docs/zh-CN/opencode/workflows/plan-spec-implement.md)
+- [工作流：模型路由](./docs/zh-CN/opencode/workflows/model-routing.md)
 - [术语表](./docs/zh-CN/opencode/glossary.md)
 - [决策记录](./docs/zh-CN/opencode/decisions/0001-one-primary-owner.md)
+- [演进时间线](./docs/zh-CN/evolution/timeline.md)
 
 ## 快速开始
 
 1. 先读 foundations，理解工作流模型。
 2. 决定你要走最小安装还是完整安装路径。
 3. 从 [`config/`](./config/) 复制模板并替换成自己的环境。
-4. 把 [`examples/`](./examples/) 里的内容当成工作流示例，而不是硬拷贝命令。
+4. 先用 `/plan` 写出 `PLAN.md`，再用 `/spec` 生成测试锚点，最后用 `/implement` 围绕计划执行。
+5. 把 [`examples/`](./examples/) 里的内容当成工作流示例，而不是硬拷贝命令。
 
 ## 核心运行模型
 
@@ -91,9 +99,19 @@
 ├── SECURITY.md
 ├── ROADMAP.md
 ├── config/
+│   ├── AGENTS.template.md
+│   ├── ROUTING_POLICY.template.md
+│   ├── ENV_SELF_CHECK_POLICY.template.md
+│   ├── agents/
+│   ├── commands/
+│   └── plugins/
 ├── docs/
+│   ├── evolution/
 │   ├── foundations/
 │   ├── opencode/
+│   │   ├── decisions/
+│   │   └── workflows/
+│   ├── superpowers/   # 2026-03 阶段的历史规划工件
 │   └── zh-CN/
 ├── examples/
 └── .github/

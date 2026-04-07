@@ -1,11 +1,195 @@
 {
+  // NOTE: OpenCode accepts JSONC-style comments in .json config files.
   "$schema": "https://opencode.ai/config.json",
-  "model": "<your-primary-model>",
-  "small_model": "<your-small-model>",
+
+  // Default implementation model
+  "model": "openai/gpt-5.3-codex",
+  // Cheap model for titles and small system tasks
+  "small_model": "openai/gpt-5.4-mini",
+
+  "enabled_providers": ["openai", "github-copilot"],
+
+  "provider": {
+    "openai": {
+      "models": {
+        "gpt-5.3-codex": {
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" }
+          }
+        },
+        "gpt-5.4": {
+          "variants": {
+            "low": { "reasoningEffort": "low" },
+            "medium": { "reasoningEffort": "medium" },
+            "high": { "reasoningEffort": "high" }
+          }
+        },
+        "gpt-5.4-mini": {
+          "variants": {}
+        }
+      }
+    },
+    "github-copilot": {
+      "models": {
+        "claude-opus-4.6": {
+          "variants": {
+            "high": {},
+            "max": {}
+          }
+        },
+        "claude-sonnet-4.6": {
+          "variants": {
+            "high": {},
+            "max": {}
+          }
+        }
+      }
+    }
+  },
+
+  "agent": {
+    "build": {
+      "mode": "primary",
+      "model": "openai/gpt-5.3-codex",
+      "reasoningEffort": "medium",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "rm -rf *": "deny"
+        }
+      }
+    },
+    "plan": {
+      "mode": "primary",
+      "model": "github-copilot/claude-sonnet-4.6",
+      "color": "#7c3aed",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "deny",
+          "git log*": "allow",
+          "git diff*": "allow",
+          "git status*": "allow",
+          "git show*": "allow",
+          "snip git log*": "allow",
+          "snip git diff*": "allow",
+          "snip git status*": "allow",
+          "snip git show*": "allow",
+          "ls *": "allow",
+          "cat *": "allow",
+          "find *": "allow",
+          "wc *": "allow",
+          "snip ls *": "allow",
+          "snip cat *": "allow",
+          "snip find *": "allow",
+          "snip wc *": "allow"
+        }
+      }
+    },
+    "build-deep": {
+      "mode": "primary",
+      "model": "openai/gpt-5.4",
+      "reasoningEffort": "high",
+      "color": "#0ea5e9",
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "allow",
+          "git push*": "ask",
+          "rm -rf *": "deny"
+        }
+      }
+    },
+    "plan-deep": {
+      "mode": "primary",
+      "model": "github-copilot/claude-opus-4.6",
+      "color": "#a855f7",
+      // `ask` lets the planning agent write PLAN.md with user confirmation.
+      "permission": {
+        "edit": "ask",
+        "bash": {
+          "*": "deny",
+          "git log*": "allow",
+          "git diff*": "allow",
+          "git status*": "allow",
+          "git show*": "allow",
+          "snip git log*": "allow",
+          "snip git diff*": "allow",
+          "snip git status*": "allow",
+          "snip git show*": "allow",
+          "ls *": "allow",
+          "cat *": "allow",
+          "find *": "allow",
+          "wc *": "allow",
+          "snip ls *": "allow",
+          "snip cat *": "allow",
+          "snip find *": "allow",
+          "snip wc *": "allow"
+        }
+      }
+    },
+    "explore": {
+      "mode": "subagent",
+      "model": "github-copilot/gemini-3-flash-preview",
+      "description": "Fast read-only codebase exploration. Use for file search, pattern matching, and answering questions about code structure.",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "deny",
+          "git log*": "allow",
+          "git diff*": "allow",
+          "snip git log*": "allow",
+          "snip git diff*": "allow",
+          "ls *": "allow",
+          "find *": "allow",
+          "cat *": "allow",
+          "wc *": "allow",
+          "grep *": "allow",
+          "snip ls *": "allow",
+          "snip find *": "allow",
+          "snip cat *": "allow",
+          "snip wc *": "allow",
+          "snip grep *": "allow"
+        }
+      }
+    },
+    "general": {
+      "mode": "subagent",
+      "model": "github-copilot/gpt-5-mini",
+      "description": "General-purpose subagent for multi-step tasks. Has full tool access. Use for parallel work units."
+    }
+    // Reviewer is defined in agents/reviewer.template.md
+  },
+
+  "default_agent": "build",
+
   "plugin": [
-    "oh-my-opencode@latest",
-    "superpowers@git+https://github.com/obra/superpowers.git"
+    "opencode-snip@1.5.1"
   ],
+
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 10000
+  },
+
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**",
+      "*.lock",
+      ".next/**",
+      ".openspec/**"
+    ]
+  },
+
+  "snapshot": true,
+
   "mcp": {
     "sentry": {
       "type": "remote",
@@ -13,8 +197,13 @@
       "oauth": {}
     }
   },
+
   "instructions": [
-    "/absolute/path/to/ROUTING_POLICY.md",
-    "/absolute/path/to/ENV_SELF_CHECK_POLICY.md"
-  ]
+    "AGENTS.md",
+    "CONTRIBUTING.md",
+    "docs/opencode/architecture.md"
+  ],
+
+  "share": "manual",
+  "autoupdate": true
 }

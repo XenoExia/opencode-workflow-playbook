@@ -1,4 +1,8 @@
-# Routing Policy Template
+# Routing Policy Template (Legacy / Optional)
+
+This template belongs to the earlier five-tool convergence. The current native-first baseline in this repository does not require it.
+
+Keep it only if you want a dedicated routing artifact outside `AGENTS.md`.
 
 Use **one primary owner** per task.
 
@@ -18,7 +22,7 @@ Use **one primary owner** per task.
 - Keep one active lifecycle authority.
 - Treat overlays as helpers, not owners.
 
-## Active Lifecycle Path
+## Active Lifecycle Path (from the earlier five-tool stack, not used in the current baseline)
 
 - `opsx-explore`
 - `opsx-propose`

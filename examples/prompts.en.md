@@ -1,51 +1,53 @@
 # Example Workflows and Prompts
 
-These are examples of how to route work, not scripts to paste blindly. Adapt them to your repository, naming, and toolchain.
+These are routing examples, not scripts to paste blindly. Adapt them to your repository, naming, and toolchain.
 
-## Explore before committing to a direction
+## Clarify a vague idea before coding
 
-- “I’m considering adding a long-running task loop. Explore the trade-offs before anyone implements it.”
-- “Compare two ways to structure agent ownership in this repo and recommend one.”
+- "/plan Design a public setup guide for this repository. Ask clarifying questions first and write PLAN.md."
+- "/plan Compare two ways to structure the verification workflow here, then produce acceptance criteria and implementation steps."
 
-Expected owner: `opsx-explore`
+Expected owner: `/plan` on `plan-deep`
 
-## Turn a vague idea into tracked work
+## Turn the plan into test anchors
 
-- “Create a tracked change for documenting our AI-assisted delivery workflow.”
-- “Turn this repo setup idea into a proposal, design, and task list.”
+- "/spec Generate Vitest skeletons for the acceptance criteria in PLAN.md."
+- "/spec Create test cases for the next unchecked step in PLAN.md."
 
-Expected owner: `opsx-propose`
+Expected owner: `/spec`
 
-## Continue an approved change
+## Implement against the plan
 
-- “Continue implementing the tracked docs change.”
-- “Work through the remaining tasks for the workflow playbook.”
+- "/implement Work through the next unchecked step in PLAN.md."
+- "/implement Continue the workflow docs migration without drifting from the acceptance criteria."
 
-Expected owner: `opsx-apply`
+Expected owner: `build` or `build-deep`
 
-## Keep small work local
+## Use deep implementation mode only when it pays off
 
-- “Fix the typo in the setup guide.”
-- “Update the example config path in one file.”
+- "Switch to build-deep and implement the riskiest migration step."
+- "Use build-deep for the refactor, but keep the change scoped to the current acceptance criteria."
 
-Expected owner: OmO baseline execution
+## Review and verify explicitly
 
-## Pull in specialist overlays only when they add value
-
-- “Refine the Next.js section of the guide.” → `nextjs-15`
-- “Tighten the TypeScript examples.” → `typescript`
-- “Improve the Tailwind guidance.” → `tailwind-4`
+- "/review Review the staged workflow docs changes for confusing guidance or regressions."
+- "/verify Run the repo checks and explain any failures."
 
 ## Bring runtime evidence into the loop
 
-- “Check whether this workflow change correlates with a recent Sentry issue.”
-- “Look at unresolved production errors before we finalize the docs claims.”
+- "Check whether this workflow claim is contradicted by recent Sentry issues."
+- "Look at unresolved production errors before we finalize the docs guidance."
 
 Expected overlay: Sentry MCP
 
+## Pull in optional extensions only when they add distinct value
+
+- "Use OpenSpec only if we need persistent change artifacts beyond PLAN.md."
+- "Load a framework-specific skill only if the task clearly matches that framework."
+
 ## Good prompt habits
 
-- say whether you want exploration, design, implementation, or review
+- say whether you want planning, test design, implementation, review, or verification
 - name the relevant files or modules when you know them
 - include constraints and success criteria
 - ask for trade-offs when the decision is still open

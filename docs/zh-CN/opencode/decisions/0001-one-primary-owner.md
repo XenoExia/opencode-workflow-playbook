@@ -16,9 +16,11 @@ Accepted
 
 在本仓库记录的 OpenCode-first 实现里：
 
-- `opsx-*` 负责 tracked lifecycle
-- OmO 负责编排和局部执行
-- Superpowers、Gentleman skills、Sentry MCP 作为 overlay 出现
+- 当前激活的 primary agent 默认负责当前阶段
+- `/plan`、`/spec`、`/implement`、`/review`、`/verify` 这类显式命令可以把某个阶段有意绑定到更强或更窄的 owner
+- subagent 负责窄职责辅助，但不会和 owner 共管任务
+- Sentry MCP 和可选 skills 作为 overlay 参与
+- OpenSpec 这类外部生命周期系统如果要接入，也必须是显式、非重复的角色
 
 ## 结果
 
@@ -27,6 +29,7 @@ Accepted
 - 路由更清晰
 - 流程重复更少
 - 更容易向新读者解释
+- 规划、测试、实现、验证之间的交接更清楚
 
 ### 代价
 

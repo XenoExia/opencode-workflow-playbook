@@ -1,40 +1,90 @@
 # Config Overview
 
-This repository includes a small set of templates meant to be copied and adapted rather than copied blindly.
+This repository now ships a fuller set of templates because the current stack is meant to be usable, not just described.
 
-## Files
+The files are still intended to be adapted, not copied blindly.
+
+## Template tree
+
+```text
+config/
+├── opencode.template.json
+├── AGENTS.template.md
+├── ROUTING_POLICY.template.md          # legacy / optional
+├── ENV_SELF_CHECK_POLICY.template.md   # legacy / optional
+├── agents/
+│   └── reviewer.template.md
+├── commands/
+│   ├── plan.template.md
+│   ├── spec.template.md
+│   ├── implement.template.md
+│   ├── review.template.md
+│   ├── verify.template.md
+│   └── release.template.md
+└── plugins/
+    ├── smart-compaction.template.ts
+    └── verify-gate.template.ts
+```
+
+## File responsibilities
 
 ### `config/opencode.template.json`
 
-Use it to define:
+Defines the runtime baseline:
 
-- primary and small models
-- installed plugins
+- providers and model routing
+- primary agents and subagents
+- variants and compaction
+- plugin loading
 - MCP servers
-- globally loaded instruction files
+- instruction file paths
 
-### `config/ROUTING_POLICY.template.md`
+This template intentionally uses JSONC-style comments because OpenCode accepts commented `.json` config files. If you run strict JSON tooling against it, remove the comments first.
 
-Use it to define:
+### `config/AGENTS.template.md`
 
-- ownership hierarchy
-- which systems may act as overlays
-- how tie-break decisions are made
+Defines durable rules that should travel with a repo:
 
-### `config/ENV_SELF_CHECK_POLICY.template.md`
+- safety boundaries
+- code quality expectations
+- planning and acceptance-criteria discipline
+- verification and review habits
 
-Use it to define:
+### `config/agents/reviewer.template.md`
 
-- when environment audits should run
-- which config surfaces matter
-- what counts as critical drift
+Defines a review-only subagent with a stricter output contract.
+
+### `config/commands/*.template.md`
+
+Package the day-to-day workflow:
+
+- `/plan` for interactive planning and `PLAN.md`
+- `/spec` for test skeleton generation from acceptance criteria
+- `/implement` for execution against the plan
+- `/review` for review feedback
+- `/verify` for test/lint/type-check analysis
+- `/release` for pre-release checks
+
+### `config/plugins/*.template.ts`
+
+Provide lightweight behavior that should happen automatically:
+
+- preserve useful state across compaction
+- nudge the workflow toward verification before `git commit` or `git push`
+
+If you use `opencode-snip` together with allowlisted bash permissions, remember that the plugin prefixes commands with `snip `. Your allowlist must account for both the raw command and the `snip`-prefixed form.
+
+### Legacy templates
+
+`ROUTING_POLICY.template.md` and `ENV_SELF_CHECK_POLICY.template.md` are kept as historical references from the earlier five-tool stack. You do not need them to reproduce the current native-first baseline.
 
 ## What you must customize
 
-- absolute file paths
-- provider and model settings
-- plugin selection
-- MCP setup
-- team- or environment-specific routing choices
+- provider authentication and model availability
+- cost-sensitive model choices
+- bash permission rules
+- absolute paths or instruction globs
+- project-specific instruction files
+- optional skills and MCP integrations
 
-The templates are intentionally small so the parts you need to personalize remain obvious.
+The safest way to adapt these templates is to preserve the structure first, then shrink or expand only after you have used the workflow for a real task.

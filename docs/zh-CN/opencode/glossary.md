@@ -1,38 +1,67 @@
 # 术语表
 
-## Oh My OpenCode（OmO）
+## Primary agent
 
-这套栈里的编排底座，负责委派、工具调用、MCP 接入和通用执行路由。
-
-## OpenSpec
-
-用于组织 tracked work 生命周期的系统。
-
-## `opsx-*`
-
-当前实现里活跃的 OpenSpec 生命周期入口：
-
-- `opsx-explore`
-- `opsx-propose`
-- `opsx-apply`
-- `opsx-archive`
+可以直接通过 Tab 切换的顶层 OpenCode agent，例如 `build`、`plan`、`build-deep`、`plan-deep`。
 
 ## Primary owner
 
-某个任务在某个时刻唯一的主 authority。
+当前任务阶段唯一负责的工作流 authority。
+
+在这套栈里，owner 通常由当前激活的 primary agent 或显式命令（如 `/plan`、`/implement`）来表达。
+
+## Subagent
+
+为特定窄职责服务的辅助 agent，例如探索代码结构或做 review。
+
+Subagent 可以帮助 owner，但不会和 owner 共管任务。
+
+## Deep mode
+
+有意保留给更难任务使用的强模型路径，通常更慢、更贵，但推理质量更高。
+
+例如 `build-deep` 和 `plan-deep`。
+
+## `PLAN.md`
+
+在 `/plan` 阶段生成的 repo-local 计划工件。
+
+里面会记录 goals、constraints、acceptance criteria、test plan 和 implementation steps。
+
+## Acceptance criteria
+
+用自然语言写出的通过条件，用来把规划变成可测试的约束。
+
+它是 `/plan` 和 `/spec` 之间的桥梁。
+
+## `/spec`
+
+把 `PLAN.md` 里的 acceptance criteria 转换成 Vitest 测试骨架的命令。
 
 ## Overlay
 
-提供辅助价值但不接管 ownership 的层。
+能提供辅助价值，但不接管 ownership 的层。
 
-## Superpowers
+例如可选 skills 或 Sentry MCP。
 
-用于强化规划、验证、review 和执行质量的纪律 overlay。
+## Optional skill
 
-## Gentleman skills
+只在任务明确命中某个框架或领域时才加载的技能。
 
-只在任务明确命中技术域时才加载的专家 overlay。
+它不是这份仓库当前推荐方案的 baseline。
 
 ## Sentry MCP
 
-用于查看线上问题并用运行时信号校验改动的运行时观察层。
+用于查看线上问题、用运行时信号校验改动、减少虚假信心的运行时观察层。
+
+## OpenSpec
+
+一个可选的生命周期系统。如果你需要 proposal / spec / task 这类更持久的变更工件，它仍然有价值。
+
+但当前这份仓库默认推荐的栈已经不再依赖它。
+
+## 旧版五工具方案
+
+本仓库更早阶段探索过的方案：Oh My OpenCode、OpenSpec、Superpowers、Gentleman skills 和 Sentry MCP。
+
+它依然有历史价值，但已经不是当前默认推荐方案。

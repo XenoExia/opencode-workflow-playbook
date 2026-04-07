@@ -1,5 +1,7 @@
 # Glossary
 
+> **Deprecated (2026-04):** This file describes the earlier five-tool stack. See the [current glossary](../opencode/glossary.md) for the native-first baseline.
+
 ## Oh My OpenCode (OmO)
 
 The orchestration baseline in this stack. It handles delegation, tool use, MCP access, and general execution routing.

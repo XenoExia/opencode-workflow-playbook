@@ -1,5 +1,7 @@
 # 术语表
 
+> **已废弃（2026-04）：** 这个文件描述的是更早阶段的五工具方案。当前推荐的 native-first 术语表请看 [`docs/zh-CN/opencode/glossary.md`](./opencode/glossary.md)。
+
 ## Oh My OpenCode（OmO）
 
 这套栈里的编排底座，负责委派、工具调用、MCP 接入以及通用执行路由。
