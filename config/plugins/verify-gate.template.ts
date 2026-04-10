@@ -18,8 +18,8 @@ export const VerifyGatePlugin: Plugin = async ({ client }) => {
       const cmd = output.args.command as string
       if (!cmd) return
 
-      const isGitCommit = /^(snip\s+)?git\s+commit\b/.test(cmd)
-      const isGitPush = /^(snip\s+)?git\s+push\b/.test(cmd)
+      const isGitCommit = /^git\s+commit\b/.test(cmd)
+      const isGitPush = /^git\s+push\b/.test(cmd)
 
       if (!isGitCommit && !isGitPush) return
 

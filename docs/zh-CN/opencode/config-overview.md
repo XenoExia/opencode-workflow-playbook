@@ -72,8 +72,6 @@ config/
 - 在 compaction 时保留关键上下文
 - 在 `git commit` / `git push` 前提醒先验证
 
-如果你同时使用 `opencode-snip` 和 allowlist 风格的 bash 权限，记得把 `snip ` 前缀形式也加入 allowlist，因为这个插件会在执行前改写命令。
-
 ### 旧版模板
 
 `ROUTING_POLICY.template.md` 和 `ENV_SELF_CHECK_POLICY.template.md` 来自更早的五工具方案。它们现在被保留为历史参考，不是复现当前 native-first baseline 的必需部分。

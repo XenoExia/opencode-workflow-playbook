@@ -72,8 +72,6 @@ Provide lightweight behavior that should happen automatically:
 - preserve useful state across compaction
 - nudge the workflow toward verification before `git commit` or `git push`
 
-If you use `opencode-snip` together with allowlisted bash permissions, remember that the plugin prefixes commands with `snip `. Your allowlist must account for both the raw command and the `snip`-prefixed form.
-
 ### Legacy templates
 
 `ROUTING_POLICY.template.md` and `ENV_SELF_CHECK_POLICY.template.md` are kept as historical references from the earlier five-tool stack. You do not need them to reproduce the current native-first baseline.

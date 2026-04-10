@@ -24,9 +24,9 @@ What changed is the implementation strategy. Instead of keeping multiple heavywe
 | --- | --- | --- |
 | 0. Native runtime | OpenCode agents, subagents, model routing, variants | Default ownership, day-to-day execution, model selection |
 | 1. Durable instructions | `AGENTS.md`, `CONTRIBUTING.md`, project docs | Stable rules, safety boundaries, coding standards |
-| 2. On-demand skills | Optional framework/domain skills | Specialist guidance only when the domain clearly matches |
+| 2. On-demand skills | Optional framework/domain skills such as Superpowers | Specialist guidance only when the domain clearly matches |
 | 3. Workflow commands | `/plan`, `/spec`, `/implement`, `/review`, `/verify`, `/release` | Repeatable task flows with explicit models and outputs |
-| 4. Runtime plugins | `opencode-snip`, `smart-compaction`, `verify-gate` | Output hygiene, context retention, soft verification gates |
+| 4. Runtime plugins | `smart-compaction`, `verify-gate` | Context retention and soft verification gates |
 | 5. External evidence | Sentry MCP, optional OpenSpec or issue systems | Runtime validation and artifacts beyond one local session |
 
 ## Active owners in the current stack

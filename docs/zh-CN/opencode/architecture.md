@@ -24,9 +24,9 @@
 | --- | --- | --- |
 | 0. 原生运行时 | OpenCode agents、subagents、model routing、variants | 默认 ownership、日常执行、模型选择 |
 | 1. 持久规则层 | `AGENTS.md`、`CONTRIBUTING.md`、项目文档 | 稳定规则、安全边界、代码规范 |
-| 2. 按需 skills | 可选的框架/领域 skills | 只在明确命中技术域时加载 |
+| 2. 按需 skills | 可选的框架/领域 skills，例如 Superpowers | 只在明确命中技术域时加载 |
 | 3. 工作流命令 | `/plan`、`/spec`、`/implement`、`/review`、`/verify`、`/release` | 把常见流程打包成明确的模型路由和输出约束 |
-| 4. 运行时插件 | `opencode-snip`、`smart-compaction`、`verify-gate` | 输出整理、上下文保留、验证提醒 |
+| 4. 运行时插件 | `smart-compaction`、`verify-gate` | 上下文保留、验证提醒 |
 | 5. 外部证据层 | Sentry MCP、可选 OpenSpec / issue 系统 | 运行时真相，以及超出单次会话的持久化工件 |
 
 ## 当前栈里的 active owner

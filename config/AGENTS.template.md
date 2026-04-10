@@ -31,7 +31,6 @@
 - Use `/verify` before committing
 - Use `/review` for non-trivial changes
 - Do not stop after partial implementation when the next planned step is clear; continue until the acceptance criteria are met or there is a concrete blocker
-- Do not prefix bash commands with `snip`; the `opencode-snip` plugin filters output automatically via plugin hooks
 - Commit messages: imperative mood, explain "why" not "what"
 
 ## Communication

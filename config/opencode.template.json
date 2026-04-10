@@ -75,18 +75,10 @@
           "git diff*": "allow",
           "git status*": "allow",
           "git show*": "allow",
-          "snip git log*": "allow",
-          "snip git diff*": "allow",
-          "snip git status*": "allow",
-          "snip git show*": "allow",
           "ls *": "allow",
           "cat *": "allow",
           "find *": "allow",
-          "wc *": "allow",
-          "snip ls *": "allow",
-          "snip cat *": "allow",
-          "snip find *": "allow",
-          "snip wc *": "allow"
+          "wc *": "allow"
         }
       }
     },
@@ -117,18 +109,10 @@
           "git diff*": "allow",
           "git status*": "allow",
           "git show*": "allow",
-          "snip git log*": "allow",
-          "snip git diff*": "allow",
-          "snip git status*": "allow",
-          "snip git show*": "allow",
           "ls *": "allow",
           "cat *": "allow",
           "find *": "allow",
-          "wc *": "allow",
-          "snip ls *": "allow",
-          "snip cat *": "allow",
-          "snip find *": "allow",
-          "snip wc *": "allow"
+          "wc *": "allow"
         }
       }
     },
@@ -142,18 +126,11 @@
           "*": "deny",
           "git log*": "allow",
           "git diff*": "allow",
-          "snip git log*": "allow",
-          "snip git diff*": "allow",
           "ls *": "allow",
           "find *": "allow",
           "cat *": "allow",
           "wc *": "allow",
-          "grep *": "allow",
-          "snip ls *": "allow",
-          "snip find *": "allow",
-          "snip cat *": "allow",
-          "snip wc *": "allow",
-          "snip grep *": "allow"
+          "grep *": "allow"
         }
       }
     },
@@ -166,10 +143,6 @@
   },
 
   "default_agent": "build",
-
-  "plugin": [
-    "opencode-snip@1.5.1"
-  ],
 
   "compaction": {
     "auto": true,
@@ -192,9 +165,11 @@
 
   "mcp": {
     "sentry": {
-      "type": "remote",
-      "url": "https://mcp.sentry.dev/mcp",
-      "oauth": {}
+      "type": "local",
+      "enabled": true,
+      // Ensure `sentry-mcp` is installed locally or replace this with an absolute path.
+      // Authenticate with `sentry-mcp auth login` or provide `SENTRY_ACCESS_TOKEN` in your environment.
+      "command": ["sentry-mcp"]
     }
   },
 

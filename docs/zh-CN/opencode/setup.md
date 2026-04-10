@@ -7,7 +7,7 @@
 - 区分轻量日常工作和深度工作的 primary agents
 - 用 commands 驱动的规划、TDD 锚定、实现、review 和 verify
 - 用 `PLAN.md` 持久化非 trivial 任务的契约
-- 两个本地 plugins 加上 `opencode-snip`
+- 两个本地 plugins
 - Sentry MCP 作为运行时证据层
 - skills 和 OpenSpec 都保留为可选扩展，而不是 baseline 必需品
 
@@ -29,10 +29,10 @@
 1. 安装并配置 OpenCode。
 2. 同时配置 `openai` 和 `github-copilot` providers。
 3. 把 `config/` 里的完整模板集复制进去。
-4. 安装 `opencode-snip` 和 `snip` CLI。
-5. 配置并授权 Sentry MCP。
-6. 只有在明确命中技术域时，才额外安装 skills。
-7. 只有在你需要比 `PLAN.md` 更完整的 change 生命周期时，才接入 OpenSpec。
+4. 用本地命令模式配置并授权 Sentry MCP。
+   可以运行 `sentry-mcp auth login`，或者在启动 OpenCode 的环境里提供 `SENTRY_ACCESS_TOKEN`。
+5. 只有在明确命中技术域时，才额外安装 skills。
+6. 只有在你需要比 `PLAN.md` 更完整的 change 生命周期时，才接入 OpenSpec。
 
 在最终定稿前，请先确认配置里使用的模型 ID 确实存在于你的 provider 环境中。这份仓库记录的是一个在 2026-04 验证过的 baseline，不是所有 provider 都通用的 slug 列表。
 
@@ -69,16 +69,14 @@
 
 1. 安装 OpenCode，并完成 providers 授权。
 2. 复制 `opencode.template.json` 以及 agents / commands / plugins 模板。
-3. 安装 `snip`，并在 `plugin` 里加入 `opencode-snip`。
-4. 完成 Sentry MCP 授权。
-5. 做一次小型 smoke test：切换 agent，执行 `/plan`，确认 `PLAN.md` 能正常写出。
-6. 先实际用一段时间，再补可选 skills。
+3. 在 `opencode.json` 里把 `mcp.sentry` 配成调用本地 `sentry-mcp` 命令，再通过 `sentry-mcp auth login` 或 `SENTRY_ACCESS_TOKEN` 完成授权。
+4. 做一次小型 smoke test：切换 agent，执行 `/plan`，确认 `PLAN.md` 能正常写出。
+5. 先实际用一段时间，再补可选 skills。
 
 ## 收敛规则
 
 - 规划和执行的 baseline 只能有一套。
 - 可选 skills 不能偷偷改写你的 routing 规则。
-- 不要手动给 bash 命令加 `snip` 前缀；`opencode-snip` 会通过 plugin hooks 自动处理输出。
 - 如果你要接入 OpenSpec，请把它当成显式扩展，而不是 `/plan` 和 `/spec` 的隐形重复入口。
 
 ## 本仓库里的模板文件
